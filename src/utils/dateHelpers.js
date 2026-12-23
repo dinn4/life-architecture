@@ -35,16 +35,26 @@ export const toISO = (year, monthIdx, day) => {
 };
 
 // Ambil semua catatan milik 1 tanggal
-export const getDayBundle = (profile, year, monthIdx, day) => {
+export const getDayBundle = (profile, year, monthIdx, day, data = {}) => {
   const dateISO = toISO(year, monthIdx, day);
 
   const moodLevel = profile.emotionLogs?.[monthIdx]?.[day] || null;
-  const journals = (profile.journals || []).filter((j) => j.date === dateISO);
-  const diaries = (profile.partnerDiaries || []).filter((d) => d.date === dateISO);
-  const spiritual = (profile.spiritualLogs || []).filter((s) => s.date === dateISO);
-  const evaluations = (profile.evaluations || profile.analyticsLogs || []).filter(
-    (e) => e.date === dateISO
+  const journals = (data.journals || profile.journals || []).filter(
+    (j) => j.date === dateISO
   );
+  const diaries = (data.partnerDiaries || profile.partnerDiaries || []).filter(
+    (d) => d.date === dateISO
+  );
+  const spiritual = (data.spiritualLogs || profile.spiritualLogs || []).filter(
+    (s) => s.date === dateISO
+  );
+  const evaluations = (
+    data.evaluations ||
+    data.analyticsLogs ||
+    profile.evaluations ||
+    profile.analyticsLogs ||
+    []
+  ).filter((e) => e.date === dateISO);
 
   const qualitiesDone = (profile.qualities || []).filter((q) =>
     (q.monthlyLogs?.[monthIdx] || []).includes(day)
@@ -62,7 +72,7 @@ export const getDayBundle = (profile, year, monthIdx, day) => {
 };
 
 // Hitung rekap keseluruhan 1 bulan
-export const getMonthlyRecap = (profile, year, monthIdx, daysInMonth) => {
+export const getMonthlyRecap = (profile, year, monthIdx, daysInMonth, data = {}) => {
   const qualities = profile.qualities || [];
   const totalChecks = qualities.reduce(
     (sum, q) => sum + (q.monthlyLogs?.[monthIdx] || []).length,
@@ -78,14 +88,18 @@ export const getMonthlyRecap = (profile, year, monthIdx, daysInMonth) => {
     : 0;
 
   const prefix = `${year}-${String(monthIdx + 1).padStart(2, "0")}`;
-  const totalJournals = (profile.journals || []).filter((j) =>
+  const totalJournals = (data.journals || profile.journals || []).filter((j) =>
     String(j.date || "").startsWith(prefix)
   ).length;
-  const totalEvaluations = (profile.evaluations || profile.analyticsLogs || []).filter(
-    (e) => String(e.date || "").startsWith(prefix)
-  ).length;
-  const totalSpiritual = (profile.spiritualLogs || []).filter((s) =>
-    String(s.date || "").startsWith(prefix)
+  const totalEvaluations = (
+    data.evaluations ||
+    data.analyticsLogs ||
+    profile.evaluations ||
+    profile.analyticsLogs ||
+    []
+  ).filter((e) => String(e.date || "").startsWith(prefix)).length;
+  const totalSpiritual = (data.spiritualLogs || profile.spiritualLogs || []).filter(
+    (s) => String(s.date || "").startsWith(prefix)
   ).length;
 
   return {

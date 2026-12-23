@@ -271,10 +271,10 @@ export default function DashboardPage({
   );
   const maxQualityCount = Math.max(1, qualities.length);
 
-  const recap = getMonthlyRecap(profile, selectedYear, selectedMonth, daysInMonth);
+  const recap = getMonthlyRecap(profile, selectedYear, selectedMonth, daysInMonth, data);
   const bundle = selectedDay
-    ? getDayBundle(profile, selectedYear, selectedMonth, selectedDay)
-    : null;
+  ? getDayBundle(profile, selectedYear, selectedMonth, selectedDay, data)
+  : null;
 
   return (
     <div className="space-y-6">
@@ -478,7 +478,7 @@ export default function DashboardPage({
           <div className="grid grid-cols-7 gap-1.5">
             {dailyCounts.map((count, idx) => {
               const day = idx + 1;
-              const d = getDayBundle(profile, selectedYear, selectedMonth, day);
+              const d = getDayBundle(profile, selectedYear, selectedMonth, day, data);
               const hasMood = !!d.moodLevel;
               const hasJournal = d.journals.length > 0;
               const hasEval = d.evaluations.length > 0;
