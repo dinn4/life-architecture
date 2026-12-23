@@ -347,7 +347,7 @@ export default function App() {
               {activeTab === "identity" && (
                 <IdentityPage
                 data={data}
-                profile={profile}
+                profile={data.profiles[activeActor]}
                 actorKey={activeActor}
                 persistData={persistData}
                 notify={notify}
