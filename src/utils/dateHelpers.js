@@ -49,13 +49,14 @@ export const getDayBundle = (profile, year, monthIdx, day, data = {}) => {
     (s) => s.date === dateISO
   );
   const evaluations = (
+    data.evaluationLogs ||
+    profile.evaluationLogs ||
     data.evaluations ||
     data.analyticsLogs ||
     profile.evaluations ||
     profile.analyticsLogs ||
     []
   ).filter((e) => e.date === dateISO);
-
   const qualitiesDone = (profile.qualities || []).filter((q) =>
     (q.monthlyLogs?.[monthIdx] || []).includes(day)
   );
@@ -92,12 +93,14 @@ export const getMonthlyRecap = (profile, year, monthIdx, daysInMonth, data = {})
     String(j.date || "").startsWith(prefix)
   ).length;
   const totalEvaluations = (
-    data.evaluations ||
-    data.analyticsLogs ||
-    profile.evaluations ||
-    profile.analyticsLogs ||
-    []
-  ).filter((e) => String(e.date || "").startsWith(prefix)).length;
+  data.evaluationLogs ||
+  profile.evaluationLogs ||
+  data.evaluations ||
+  data.analyticsLogs ||
+  profile.evaluations ||
+  profile.analyticsLogs ||
+  []
+).filter((e) => String(e.date || "").startsWith(prefix)).length;
   const totalSpiritual = (data.spiritualLogs || profile.spiritualLogs || []).filter(
     (s) => String(s.date || "").startsWith(prefix)
   ).length;

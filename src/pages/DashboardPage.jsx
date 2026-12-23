@@ -700,9 +700,18 @@ export default function DashboardPage({
                 bundle.evaluations.map((ev) => (
                   <div
                     key={ev.id}
-                    className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 text-xs"
+                    className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 text-xs space-y-1"
                   >
-                    {ev.note || ev.content || ev.title || JSON.stringify(ev)}
+                    {ev.context ? (
+                      <>
+                        <div><strong>Konteks:</strong> {ev.context}</div>
+                        <div><strong>Poin Utama:</strong> {ev.mainPoints || "-"}</div>
+                        <div><strong>Area Perbaikan:</strong> {ev.improvementAreas || "-"}</div>
+                        <div><strong>Masalah:</strong> {ev.problemsCaused || "-"}</div>
+                      </>
+                    ) : (
+                      ev.note || ev.content || ev.title
+                    )}
                   </div>
                 ))
               )}

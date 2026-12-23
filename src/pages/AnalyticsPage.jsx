@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Plus, Search, Pencil, Trash2 } from "lucide-react";
+import { getTodayISO } from "../utils/dateHelpers";
 
 export default function AnalyticsPage({
   t,
@@ -14,7 +15,7 @@ export default function AnalyticsPage({
   const [searchQuery, setSearchQuery] = useState("");
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState({
-    date: "2026-11-28",
+    date: getTodayISO(),
     context: "",
     mainPoints: "",
     improvementAreas: "",
@@ -110,6 +111,16 @@ export default function AnalyticsPage({
           onSubmit={handleSubmit}
           className="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800"
         >
+          <div>
+            <label className="block text-xs font-semibold mb-1">Tanggal</label>
+            <input
+              type="date"
+              value={form.date}
+              onChange={(e) => setForm({ ...form, date: e.target.value })}
+              className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            />
+          </div>
+
           <div>
             <label className="block text-xs font-semibold mb-1">Konteks</label>
             <input
