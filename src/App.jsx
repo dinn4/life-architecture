@@ -2,7 +2,14 @@ import React, { useState, useEffect, useRef } from "react";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import PinLockScreen from "./components/PinLockScreen";
-import { THEME_KEY, loadLocalData, saveLocalData, applyCustomLabels } from "./utils/storage";
+import {
+  THEME_KEY,
+  loadLocalData,
+  saveLocalData,
+  saveCloudData,
+  subscribeCloudData,
+  applyCustomLabels,
+} from "./utils/storage";
 import { TRANSLATIONS } from "./data/translations";
 import { DEFAULT_DATA, createDefaultProfile } from "./data/defaultData";
 import VisionPage from "./pages/VisionPage";
@@ -15,6 +22,7 @@ import CouplePortalPage from "./pages/CouplePortalPage";
 import CalendarPage from "./pages/CalendarPage";
 import IdentityPage from "./pages/IdentityPage";
 import FinancePage from "./pages/FinancePage";
+
 
 export default function App() {
   const now = new Date();
@@ -44,6 +52,19 @@ export default function App() {
     } catch {}
   }, [theme]);
 
+  useEffect(() => {
+    const unsubscribe = subscribeCloudData(
+      DEFAULT_DATA,
+      createDefaultProfile,
+      (cloudData) => {
+        setData(cloudData);
+      }
+    );
+    return () => {
+      if (typeof unsubscribe === "function") unsubscribe();
+    };
+  }, []);
+
   const notify = (msg) => {
     setToast(msg);
     clearTimeout(toastTimer.current);
@@ -56,6 +77,7 @@ export default function App() {
     if (!ok) {
       notify("Peringatan: Kapasitas penyimpanan browser penuh. Gunakan fitur Backup JSON.");
     }
+    saveCloudData(nextData);
   };
 
   const t = applyCustomLabels(TRANSLATIONS[lang] || TRANSLATIONS.id, data.customLabels?.[lang]);

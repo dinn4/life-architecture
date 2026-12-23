@@ -1,5 +1,10 @@
+import { doc, onSnapshot, setDoc } from "firebase/firestore";
+import { db } from "./firebase";
+
 export const STORAGE_KEY = "life_architecture_v3_data";
 export const THEME_KEY = "la_theme";
+export const CLOUD_COLLECTION = "lifeArchitecture";
+export const CLOUD_DOC_ID = "main";
 
 export const normalizeAppData = (raw, defaultData, createProfile) => {
   const incoming = raw && typeof raw === "object" ? raw : {};
@@ -49,6 +54,42 @@ export const saveLocalData = (data) => {
   } catch {
     return false;
   }
+};
+
+export const saveCloudData = async (data, docId = CLOUD_DOC_ID) => {
+  try {
+    const cleanData = JSON.parse(JSON.stringify(data));
+    await setDoc(doc(db, CLOUD_COLLECTION, docId), {
+      ...cleanData,
+      updatedAt: new Date().toISOString(),
+    });
+    return true;
+  } catch (err) {
+    console.error("Gagal menyimpan ke Firestore:", err);
+    return false;
+  }
+};
+
+export const subscribeCloudData = (
+  defaultData,
+  createProfile,
+  onData,
+  docId = CLOUD_DOC_ID
+) => {
+  const ref = doc(db, CLOUD_COLLECTION, docId);
+  return onSnapshot(
+    ref,
+    (snapshot) => {
+      if (snapshot.exists()) {
+        const normalized = normalizeAppData(snapshot.data(), defaultData, createProfile);
+        saveLocalData(normalized);
+        onData(normalized);
+      }
+    },
+    (err) => {
+      console.error("Gagal sinkronisasi Firestore:", err);
+    }
+  );
 };
 
 export const applyCustomLabels = (baseTranslations, overrides) => {
