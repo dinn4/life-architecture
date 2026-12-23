@@ -60,3 +60,41 @@ export const getDayBundle = (profile, year, monthIdx, day) => {
     qualitiesDone,
   };
 };
+
+// Hitung rekap keseluruhan 1 bulan
+export const getMonthlyRecap = (profile, year, monthIdx, daysInMonth) => {
+  const qualities = profile.qualities || [];
+  const totalChecks = qualities.reduce(
+    (sum, q) => sum + (q.monthlyLogs?.[monthIdx] || []).length,
+    0
+  );
+  const maxChecks = Math.max(1, qualities.length * daysInMonth);
+  const consistencyPct = Math.round((totalChecks / maxChecks) * 100);
+
+  const monthMoodObj = profile.emotionLogs?.[monthIdx] || {};
+  const moodValues = Object.values(monthMoodObj).map(Number).filter(Boolean);
+  const avgMood = moodValues.length
+    ? Math.round(moodValues.reduce((a, b) => a + b, 0) / moodValues.length)
+    : 0;
+
+  const prefix = `${year}-${String(monthIdx + 1).padStart(2, "0")}`;
+  const totalJournals = (profile.journals || []).filter((j) =>
+    String(j.date || "").startsWith(prefix)
+  ).length;
+  const totalEvaluations = (profile.evaluations || profile.analyticsLogs || []).filter(
+    (e) => String(e.date || "").startsWith(prefix)
+  ).length;
+  const totalSpiritual = (profile.spiritualLogs || []).filter((s) =>
+    String(s.date || "").startsWith(prefix)
+  ).length;
+
+  return {
+    consistencyPct,
+    totalChecks,
+    moodDays: moodValues.length,
+    avgMood,
+    totalJournals,
+    totalEvaluations,
+    totalSpiritual,
+  };
+};
