@@ -650,17 +650,17 @@ export default function DashboardPage({
                 Mood / Frekuensi Emosi
               </label>
               <select
-                value={bundle.moodLevel || ""}
+                value={bundle.moodLevel ? String(bundle.moodLevel) : ""}
                 onChange={(e) => handleSaveMood(selectedDay, e.target.value)}
                 className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent dark:bg-slate-800 text-xs"
-              >
+                >
                 <option value="">-- Pilih Mood --</option>
                 {EMOTION_LEVELS.map((m) => (
-                  <option key={m.level} value={m.level}>
+                    <option key={m.level} value={String(m.level)}>
                     {m.level} — {m.name}
-                  </option>
+                    </option>
                 ))}
-              </select>
+                </select>
             </div>
 
             {/* Jurnal Harian */}

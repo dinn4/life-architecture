@@ -291,6 +291,9 @@ export default function App() {
                   t={t}
                   data={data}
                   profile={activeProfile}
+                  actorKey={currentActorKey}
+                  persistData={persistData}
+                  notify={notify}
                   activeMonthObj={activeMonthObj}
                   selectedMonth={selectedMonth}
                   setSelectedMonth={setSelectedMonth}
@@ -298,6 +301,7 @@ export default function App() {
                   setSelectedYear={setSelectedYear}
                   setActiveTab={setActiveTab}
                   cardClasses={cardClasses}
+                  calcVisionProgress={calcVisionProgress}
                 />
               )}
               {activeTab === "couple" && (
