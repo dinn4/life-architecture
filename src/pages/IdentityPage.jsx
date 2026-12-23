@@ -35,6 +35,11 @@ export default function IdentityPage({
 }) {
   const [subTab, setSubTab] = useState("qualities");
 
+  const safeMonth = Number.isInteger(selectedMonth)
+    ? selectedMonth
+    : new Date().getMonth();
+  const safeYear = selectedYear || new Date().getFullYear();
+  
   const activeMonthObj = {
   index: safeMonth,
   name:
