@@ -36,10 +36,12 @@ export default function IdentityPage({
   const [subTab, setSubTab] = useState("qualities");
 
   const activeMonthObj = {
-    index: selectedMonth,
-    name: MONTHS_ID[selectedMonth]?.name || "November",
-    days: getDaysInMonth(selectedYear, selectedMonth),
-  };
+  index: safeMonth,
+  name:
+    MONTHS_ID[safeMonth]?.name ||
+    new Date(safeYear, safeMonth).toLocaleString("id-ID", { month: "long" }),
+  days: getDaysInMonth(safeYear, safeMonth),
+};
 
   const updateProfile = (patch) => {
     persistData({
@@ -110,7 +112,7 @@ export default function IdentityPage({
         <EmotionTab
           profile={profile}
           activeMonthObj={activeMonthObj}
-          selectedMonth={selectedMonth}
+          selectedMonth={safeMonth}
           updateProfile={updateProfile}
           notify={notify}
           cardClasses={cardClasses}

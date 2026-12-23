@@ -41,7 +41,7 @@ export default function App() {
   const [activeActor, setActiveActor] = useState("partnerA");
   const [unlockedActors, setUnlockedActors] = useState({});
   const [pinInput, setPinInput] = useState("");
-  const [selectedMonth, setSelectedMonth] = useState(now.getMonth());
+  const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
   const [selectedYear, setSelectedYear] = useState(now.getFullYear());
   const [toast, setToast] = useState("");
   const toastTimer = useRef(null);
@@ -346,13 +346,16 @@ export default function App() {
               )}
               {activeTab === "identity" && (
                 <IdentityPage
-                  data={data}
-                  profile={activeProfile}
-                  actorKey={currentActorKey}
-                  persistData={persistData}
-                  notify={notify}
-                  cardClasses={cardClasses}
-                />
+                data={data}
+                profile={profile}
+                actorKey={activeActor}
+                persistData={persistData}
+                notify={notify}
+                cardClasses={cardClasses}
+                selectedMonth={selectedMonth}
+                setSelectedMonth={setSelectedMonth}
+                selectedYear={selectedYear}
+              />
               )}
               {activeTab === "finance" && (
                 <FinancePage
