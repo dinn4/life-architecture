@@ -118,7 +118,7 @@ export default function DashboardPage({
     (a) => getDaysDiff(a.endDate) < 0 && (Number(a.progress) || 0) < 100
   );
 
-  const hour = today.getHours();
+  const hour = new Date().getHours();
   const greeting =
     hour < 11
       ? "Selamat pagi"
