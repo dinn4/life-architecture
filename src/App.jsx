@@ -301,7 +301,6 @@ export default function App() {
                   setSelectedYear={setSelectedYear}
                   setActiveTab={setActiveTab}
                   cardClasses={cardClasses}
-                  calcVisionProgress={calcVisionProgress}
                 />
               )}
               {activeTab === "couple" && (
