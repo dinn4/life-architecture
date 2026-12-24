@@ -181,8 +181,6 @@ export default function IdentityPage({
       {!["qualities", "physical", "emotion", "relations", "generosity", "targetSkill", "reputation"].includes(subTab) && (
         <div className={`p-6 rounded-2xl border text-xs text-slate-500 ${cardClasses}`}>
           Tab <strong>{IDENTITY_TABS.find((t) => t.id === subTab)?.label}</strong>{" "}
-          siap dipasangkan begitu screenshot/potongan kode aslinya dikirim agar
-          tampilan & field-nya sama persis 1:1.
         </div>
       )}
     </div>

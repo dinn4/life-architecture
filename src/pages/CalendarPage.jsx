@@ -3,13 +3,38 @@ import { Plus, Trash2, X } from "lucide-react";
 import { MONTHS_ID, getDaysInMonth, getTodayISO } from "../utils/dateHelpers";
 
 const SCOPE_STYLES = {
-  Bersama: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300",
-  "Partner A": "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300",
-  "Partner B": "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
+  Publik: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300",
+  Pribadi: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
 };
 
-export default function CalendarPage({ t, data, persistData, notify, cardClasses }) {
-  const agendas = data.agendas || [];
+// Biar data agenda lama (Bersama / Partner A / Partner B) tetap terbaca rapi
+function normalizeScope(ag) {
+  if (ag.scope === "Publik" || ag.scope === "Bersama") return "Publik";
+  return "Pribadi";
+}
+
+function isVisibleForActor(ag, actorKey) {
+  const scope = normalizeScope(ag);
+  if (scope === "Publik") return true;
+  if (actorKey === "shared") return false; // Ruang Tim hanya tampilkan agenda Publik
+  if (!actorKey) return true;
+  if (ag.owner) return ag.owner === actorKey;
+  if (ag.scope === "Partner A") return actorKey === "partnerA" || actorKey === "a";
+  if (ag.scope === "Partner B") return actorKey === "partnerB" || actorKey === "b";
+  return true;
+}
+
+export default function CalendarPage({
+  t,
+  data,
+  actorKey,
+  persistData,
+  notify,
+  cardClasses,
+}) {
+  const allAgendas = data.agendas || [];
+  const agendas = allAgendas.filter((ag) => isVisibleForActor(ag, actorKey));
+
   const today = new Date();
   const [selectedYear, setSelectedYear] = useState(today.getFullYear());
   const [selectedMonth, setSelectedMonth] = useState(today.getMonth());
@@ -17,7 +42,7 @@ export default function CalendarPage({ t, data, persistData, notify, cardClasses
   const [listMode, setListMode] = useState("month"); // "month" | "all"
   const [form, setForm] = useState({
     title: "",
-    scope: "Bersama",
+    scope: "Publik",
     startDate: getTodayISO(),
     endDate: getTodayISO(),
     progress: 0,
@@ -31,14 +56,16 @@ export default function CalendarPage({ t, data, persistData, notify, cardClasses
     if (!form.title.trim()) return;
 
     const startDate = form.startDate || getTodayISO();
-    const endDate = form.endDate && form.endDate >= startDate ? form.endDate : startDate;
+    const endDate =
+      form.endDate && form.endDate >= startDate ? form.endDate : startDate;
     const startObj = new Date(startDate);
     const endObj = new Date(endDate);
 
     const item = {
       id: "ag_" + Date.now(),
       title: form.title.trim(),
-      scope: form.scope,
+      scope: form.scope, // "Publik" atau "Pribadi"
+      owner: form.scope === "Pribadi" ? actorKey || "private" : "public",
       startDate,
       endDate,
       year: startObj.getFullYear(),
@@ -48,9 +75,19 @@ export default function CalendarPage({ t, data, persistData, notify, cardClasses
       progress: Number(form.progress) || 0,
     };
 
-    persistData({ ...data, agendas: [item, ...agendas] });
-    setForm({ title: "", scope: "Bersama", startDate: getTodayISO(), endDate: getTodayISO(), progress: 0 });
-    notify("Agenda baru berhasil ditambahkan!");
+    persistData({ ...data, agendas: [item, ...allAgendas] });
+    setForm({
+      title: "",
+      scope: "Publik",
+      startDate: getTodayISO(),
+      endDate: getTodayISO(),
+      progress: 0,
+    });
+    notify(
+      item.scope === "Publik"
+        ? "Agenda Publik ditambahkan ke Kalender Bersama!"
+        : "Agenda Pribadi berhasil ditambahkan!"
+    );
   };
 
   const monthAgendas = agendas.filter((ag) => {
@@ -62,7 +99,11 @@ export default function CalendarPage({ t, data, persistData, notify, cardClasses
   });
 
   const displayedAgendas = selectedDateISO
-    ? agendas.filter((ag) => selectedDateISO >= ag.startDate && selectedDateISO <= (ag.endDate || ag.startDate))
+    ? agendas.filter(
+        (ag) =>
+          selectedDateISO >= ag.startDate &&
+          selectedDateISO <= (ag.endDate || ag.startDate)
+      )
     : listMode === "month"
     ? monthAgendas
     : agendas;
@@ -115,9 +156,12 @@ export default function CalendarPage({ t, data, persistData, notify, cardClasses
             onChange={(e) => setForm({ ...form, scope: e.target.value })}
             className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
           >
-            <option value="Bersama" className="text-slate-900">Bersama</option>
-            <option value="Partner A" className="text-slate-900">Partner A</option>
-            <option value="Partner B" className="text-slate-900">Partner B</option>
+            <option value="Publik" className="text-slate-900">
+              Publik (Ruang Bersama)
+            </option>
+            <option value="Pribadi" className="text-slate-900">
+              Pribadi
+            </option>
           </select>
           <input
             type="date"
@@ -166,8 +210,13 @@ export default function CalendarPage({ t, data, persistData, notify, cardClasses
         </div>
         <div className="grid grid-cols-7 sm:grid-cols-10 gap-1.5 min-w-[320px]">
           {monthDays.map((day) => {
-            const iso = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-            const dayAgendas = monthAgendas.filter((ag) => iso >= ag.startDate && iso <= (ag.endDate || ag.startDate));
+            const iso = `${selectedYear}-${String(selectedMonth + 1).padStart(
+              2,
+              "0"
+            )}-${String(day).padStart(2, "0")}`;
+            const dayAgendas = monthAgendas.filter(
+              (ag) => iso >= ag.startDate && iso <= (ag.endDate || ag.startDate)
+            );
             const hasAgenda = dayAgendas.length > 0;
             const isSelected = selectedDateISO === iso;
 
@@ -176,7 +225,9 @@ export default function CalendarPage({ t, data, persistData, notify, cardClasses
                 key={day}
                 type="button"
                 onClick={() => setSelectedDateISO(isSelected ? null : iso)}
-                title={dayAgendas.map((a) => a.title).join(", ") || "Tidak ada agenda"}
+                title={
+                  dayAgendas.map((a) => a.title).join(", ") || "Tidak ada agenda"
+                }
                 className={`relative p-2 rounded-lg border text-center text-xs font-bold transition ${
                   isSelected
                     ? "ring-2 ring-indigo-400 bg-indigo-700 text-white border-indigo-700"
@@ -235,54 +286,70 @@ export default function CalendarPage({ t, data, persistData, notify, cardClasses
 
         <div className="space-y-2">
           {displayedAgendas.length === 0 ? (
-            <div className="text-xs text-slate-500 py-6 text-center">Belum ada agenda untuk filter ini.</div>
+            <div className="text-xs text-slate-500 py-6 text-center">
+              Belum ada agenda untuk filter ini.
+            </div>
           ) : (
-            displayedAgendas.map((ag) => (
-              <div
-                key={ag.id}
-                className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-sm">{ag.title}</span>
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${SCOPE_STYLES[ag.scope] || SCOPE_STYLES.Bersama}`}>
-                      {ag.scope}
+            displayedAgendas.map((ag) => {
+              const displayScope = normalizeScope(ag);
+              return (
+                <div
+                  key={ag.id}
+                  className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-bold text-sm">{ag.title}</span>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          SCOPE_STYLES[displayScope]
+                        }`}
+                      >
+                        {displayScope}
+                      </span>
+                    </div>
+                    <div className="text-slate-500">
+                      {ag.startDate} → {ag.endDate}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      value={ag.progress || 0}
+                      onChange={(e) =>
+                        persistData({
+                          ...data,
+                          agendas: allAgendas.map((item) =>
+                            item.id === ag.id
+                              ? { ...item, progress: Number(e.target.value) }
+                              : item
+                          ),
+                        })
+                      }
+                      className="w-24 accent-indigo-600"
+                    />
+                    <span className="font-bold text-indigo-600 w-9 text-right">
+                      {ag.progress || 0}%
                     </span>
-                  </div>
-                  <div className="text-slate-500">
-                    {ag.startDate} → {ag.endDate}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        persistData({
+                          ...data,
+                          agendas: allAgendas.filter((item) => item.id !== ag.id),
+                        });
+                        notify("Agenda dihapus.");
+                      }}
+                      className="text-rose-500"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    value={ag.progress || 0}
-                    onChange={(e) =>
-                      persistData({
-                        ...data,
-                        agendas: agendas.map((item) =>
-                          item.id === ag.id ? { ...item, progress: Number(e.target.value) } : item
-                        ),
-                      })
-                    }
-                    className="w-24 accent-indigo-600"
-                  />
-                  <span className="font-bold text-indigo-600 w-9 text-right">{ag.progress || 0}%</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      persistData({ ...data, agendas: agendas.filter((item) => item.id !== ag.id) });
-                      notify("Agenda dihapus.");
-                    }}
-                    className="text-rose-500"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       </div>

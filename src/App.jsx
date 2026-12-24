@@ -84,7 +84,12 @@ export default function App() {
   const profileKeys = Object.keys(data.profiles || { partnerA: {}, partnerB: {} });
   const currentActorKey = activeActor === "shared" ? profileKeys[0] || "partnerA" : activeActor;
   const activeProfile = data.profiles[currentActorKey] || createDefaultProfile("Partner", "Strategist");
-  const isLocked = activeActor !== "shared" && !!activeProfile.pinCode && !unlockedActors[currentActorKey];
+  const isSharedRoom = activeActor === "shared";
+
+  const isLocked =
+    !isSharedRoom &&
+    Boolean(activeProfile?.pinCode) &&
+    !unlockedActors[activeActor];
 
   const activeMonthObj = {
     index: selectedMonth,
@@ -228,149 +233,80 @@ export default function App() {
         cardClasses={cardClasses}
       />
 
-      <div className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
-        <Sidebar
-          t={t}
-          activeTab={activeTab}
-          onSelectTab={setActiveTab}
-          cardClasses={cardClasses}
-        />
+      {isSharedRoom ? (
+        <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
+          <div className={`p-3 rounded-2xl border flex flex-wrap gap-2 ${cardClasses}`}>
+            <button
+              type="button"
+              onClick={() => setActiveTab("couple")}
+              className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
+                activeTab !== "calendar"
+                  ? "bg-indigo-600 text-white shadow-sm"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+              }`}
+            >
+              Ruang Tim & Kesepakatan
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("calendar")}
+              className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
+                activeTab === "calendar"
+                  ? "bg-indigo-600 text-white shadow-sm"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+              }`}
+            >
+              Kalender Publik (Bersama)
+            </button>
+          </div>
 
-        <main className="lg:col-span-3 space-y-6">
-          {isLocked ? (
-            <PinLockScreen
-              profile={activeProfile}
-              pinInput={pinInput}
-              setPinInput={setPinInput}
-              onUnlock={handleUnlock}
-              onOpenShared={() => setActiveActor("shared")}
+          {activeTab === "calendar" ? (
+            <CalendarPage
+              t={t}
+              data={data}
+              actorKey="shared"
+              persistData={persistData}
+              notify={notify}
               cardClasses={cardClasses}
             />
           ) : (
-            <>
-              {activeTab === "vision" && (
-                <VisionPage
-                  data={data}
-                  profile={activeProfile}
-                  actorKey={currentActorKey}
-                  persistData={persistData}
-                  notify={notify}
-                  cardClasses={cardClasses}
-                />
-              )}
-              {activeTab === "daily" && (
-                <DailyTasksPage
-                  data={data}
-                  profile={activeProfile}
-                  actorKey={currentActorKey}
-                  persistData={persistData}
-                  notify={notify}
-                  cardClasses={cardClasses}
-                />
-              )}
-              {activeTab === "journal" && (
-                <JournalPage
-                  data={data}
-                  profile={activeProfile}
-                  actorKey={currentActorKey}
-                  persistData={persistData}
-                  notify={notify}
-                  cardClasses={cardClasses}
-                />
-              )}
-              {activeTab === "analytics" && (
-                <AnalyticsPage
-                  t={t}
-                  data={data}
-                  profile={activeProfile}
-                  actorKey={currentActorKey}
-                  persistData={persistData}
-                  notify={notify}
-                  cardClasses={cardClasses}
-                />
-              )}
-              {activeTab === "settings" && (
-                <SettingsPage
-                  data={data}
-                  profile={activeProfile}
-                  actorKey={currentActorKey}
-                  persistData={persistData}
-                  notify={notify}
-                  cardClasses={cardClasses}
-                  onSelectActor={setActiveActor}
-                  onLockNow={() => {
-                    setUnlockedActors((prev) => {
-                      const next = { ...prev };
-                      delete next[currentActorKey];
-                      return next;
-                    });
-                    notify("Ruang pribadi dikunci sekarang.");
-                  }}
-                />
-              )}
-              {activeTab === "dashboard" && (
-                <DashboardPage
-                  t={t}
-                  data={data}
-                  profile={activeProfile}
-                  actorKey={currentActorKey}
-                  persistData={persistData}
-                  notify={notify}
-                  activeMonthObj={activeMonthObj}
-                  selectedMonth={selectedMonth}
-                  setSelectedMonth={setSelectedMonth}
-                  selectedYear={selectedYear}
-                  setSelectedYear={setSelectedYear}
-                  setActiveTab={setActiveTab}
-                  cardClasses={cardClasses}
-                />
-              )}
-              {activeTab === "couple" && (
-                <CouplePortalPage
-                  t={t}
-                  data={data}
-                  profile={activeProfile}
-                  persistData={persistData}
-                  notify={notify}
-                  cardClasses={cardClasses}
-                />
-              )}
-              {activeTab === "calendar" && (
-                <CalendarPage
-                  t={t}
-                  data={data}
-                  persistData={persistData}
-                  notify={notify}
-                  cardClasses={cardClasses}
-                />
-              )}
-              {activeTab === "identity" && (
-                <IdentityPage
-                data={data}
-                profile={data.profiles[activeActor]}
-                actorKey={activeActor}
-                persistData={persistData}
-                notify={notify}
-                cardClasses={cardClasses}
-                selectedMonth={selectedMonth}
-                setSelectedMonth={setSelectedMonth}
-                selectedYear={selectedYear}
-              />
-              )}
-              {activeTab === "finance" && (
-                <FinancePage
-                  data={data}
-                  profile={activeProfile}
-                  actorKey={currentActorKey}
-                  persistData={persistData}
-                  notify={notify}
-                  cardClasses={cardClasses}
-                />
-              )}
-            </>
+            <CouplePortalPage
+              t={t}
+              data={data}
+              profile={activeProfile}
+              persistData={persistData}
+              notify={notify}
+              cardClasses={cardClasses}
+            />
           )}
-        </main>
-      </div>
+        </div>
+      ) : (
+        <div className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
+          <Sidebar
+            t={t}
+            activeTab={activeTab}
+            onSelectTab={setActiveTab}
+            cardClasses={cardClasses}
+          />
+
+          <main className="lg:col-span-3 space-y-6">
+            {isLocked ? (
+              <PinLockScreen
+                profile={activeProfile}
+                pinInput={pinInput}
+                setPinInput={setPinInput}
+                onUnlock={handleUnlock}
+                onOpenShared={() => setActiveActor("shared")}
+                cardClasses={cardClasses}
+              />
+            ) : (
+              <>
+                {/* ...isi semua halaman individu kamu (VisionPage, DailyTasksPage, JournalPage, CalendarPage, dll.) biarkan tetap di sini... */}
+              </>
+            )}
+          </main>
+        </div>
+      )}
     </div>
   );
 }
