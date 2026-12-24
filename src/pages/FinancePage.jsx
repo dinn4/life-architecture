@@ -252,17 +252,6 @@ export default function FinancePage({ data, profile, actorKey, persistData, noti
 
       {/* SUB TAB 3: M.I.C.E & RAB */}
       {subTab === "mice" && (
-        <MiceEventsTab
-          finance={fin}
-          onUpdateFinance={updateFinance}
-          formatCurrency={formatCurrency}
-          notify={notify}
-          cardClasses={cardClasses}
-        />
-      )}
-
-      {/* SUB TAB 3: M.I.C.E & RAB */}
-      {subTab === "mice" && (
         <MiceTab
           finance={fin}
           updateFinance={updateFinance}
