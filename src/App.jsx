@@ -223,6 +223,7 @@ export default function App() {
         onSelectActor={(actorId) => {
           setActiveActor(actorId);
           setPinInput("");
+          setActiveTab(actorId === "shared" ? "couple" : "dashboard");
         }}
         onAddPartner={handleAddPartner}
         onDeletePartner={handleDeletePartner}
@@ -301,7 +302,125 @@ export default function App() {
               />
             ) : (
               <>
-                {/* ...isi semua halaman individu kamu (VisionPage, DailyTasksPage, JournalPage, CalendarPage, dll.) biarkan tetap di sini... */}
+                {activeTab === "dashboard" && (
+                  <DashboardPage
+                    t={t}
+                    data={data}
+                    profile={activeProfile}
+                    actorKey={currentActorKey}
+                    persistData={persistData}
+                    notify={notify}
+                    activeMonthObj={activeMonthObj}
+                    selectedMonth={selectedMonth}
+                    setSelectedMonth={setSelectedMonth}
+                    selectedYear={selectedYear}
+                    setSelectedYear={setSelectedYear}
+                    setActiveTab={setActiveTab}
+                    cardClasses={cardClasses}
+                  />
+                )}
+                {activeTab === "vision" && (
+                  <VisionPage
+                    t={t}
+                    data={data}
+                    profile={activeProfile}
+                    actorKey={currentActorKey}
+                    persistData={persistData}
+                    notify={notify}
+                    cardClasses={cardClasses}
+                  />
+                )}
+                {activeTab === "daily" && (
+                  <DailyTasksPage
+                    t={t}
+                    data={data}
+                    profile={activeProfile}
+                    actorKey={currentActorKey}
+                    persistData={persistData}
+                    notify={notify}
+                    cardClasses={cardClasses}
+                  />
+                )}
+                {activeTab === "journal" && (
+                  <JournalPage
+                    t={t}
+                    data={data}
+                    profile={activeProfile}
+                    actorKey={currentActorKey}
+                    persistData={persistData}
+                    notify={notify}
+                    cardClasses={cardClasses}
+                  />
+                )}
+                {activeTab === "identity" && (
+                  <IdentityPage
+                    t={t}
+                    data={data}
+                    profile={activeProfile}
+                    actorKey={currentActorKey}
+                    persistData={persistData}
+                    notify={notify}
+                    activeMonthObj={activeMonthObj}
+                    selectedMonth={selectedMonth}
+                    setSelectedMonth={setSelectedMonth}
+                    selectedYear={selectedYear}
+                    setSelectedYear={setSelectedYear}
+                    cardClasses={cardClasses}
+                  />
+                )}
+                {activeTab === "finance" && (
+                  <FinancePage
+                    t={t}
+                    data={data}
+                    profile={activeProfile}
+                    actorKey={currentActorKey}
+                    persistData={persistData}
+                    notify={notify}
+                    cardClasses={cardClasses}
+                  />
+                )}
+                {activeTab === "calendar" && (
+                  <CalendarPage
+                    t={t}
+                    data={data}
+                    actorKey={currentActorKey}
+                    persistData={persistData}
+                    notify={notify}
+                    cardClasses={cardClasses}
+                  />
+                )}
+                {activeTab === "analytics" && (
+                  <AnalyticsPage
+                    t={t}
+                    data={data}
+                    profile={activeProfile}
+                    actorKey={currentActorKey}
+                    persistData={persistData}
+                    notify={notify}
+                    cardClasses={cardClasses}
+                  />
+                )}
+                {activeTab === "couple" && (
+                  <CouplePortalPage
+                    t={t}
+                    data={data}
+                    profile={activeProfile}
+                    persistData={persistData}
+                    notify={notify}
+                    cardClasses={cardClasses}
+                  />
+                )}
+                {activeTab === "settings" && (
+                  <SettingsPage
+                    t={t}
+                    data={data}
+                    profile={activeProfile}
+                    actorKey={currentActorKey}
+                    persistData={persistData}
+                    notify={notify}
+                    cardClasses={cardClasses}
+                  />
+                )}
               </>
             )}
           </main>
