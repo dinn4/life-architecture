@@ -4,7 +4,6 @@ import { formatCurrency, calculateWealthSummary } from "../utils/currency";
 import { getTodayISO } from "../utils/dateHelpers";
 import BusinessPlanDetails from "./finance/BusinessPlanDetails";
 import DailyBusinessLogs from "./finance/DailyBusinessLogs";
-import MiceEventsTab from "./finance/MiceEventsTab";
 import MiceTab from "./finance/MiceTab";
 
 export default function FinancePage({ data, profile, actorKey, persistData, notify, cardClasses }) {
@@ -262,11 +261,12 @@ export default function FinancePage({ data, profile, actorKey, persistData, noti
         />
       )}
 
+      {/* SUB TAB 3: M.I.C.E & RAB */}
       {subTab === "mice" && (
         <MiceTab
-          finance={finance}
+          finance={fin}
           updateFinance={updateFinance}
-          formatMoney={formatMoney}
+          formatMoney={(val) => formatCurrency(val, fin.currency, fin.usdRate)}
           notify={notify}
           cardClasses={cardClasses}
         />
