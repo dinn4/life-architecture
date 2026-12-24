@@ -37,8 +37,8 @@ export default function App() {
     return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   });
 
-  const [activeTab, setActiveTab] = useState("dashboard");
-  const [activeActor, setActiveActor] = useState("partnerA");
+  const [activeTab, setActiveTab] = useState("couple");
+  const [activeActor, setActiveActor] = useState("shared");
   const [unlockedActors, setUnlockedActors] = useState({});
   const [pinInput, setPinInput] = useState("");
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
