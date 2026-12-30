@@ -124,10 +124,10 @@ export default function MiceTab({
   };
 
   return (
-    <div className="space-y-6">
-      <div className={`p-6 rounded-2xl border space-y-4 ${cardClasses}`}>
+    <div className="space-y-4 sm:space-y-6">
+      <div className={`p-4 sm:p-6 rounded-2xl border space-y-4 ${cardClasses}`}>
         <div>
-          <h2 className="text-lg font-bold">
+          <h2 className="text-base sm:text-lg font-bold">
             M.I.C.E — Perencanaan & RAB Event Sederhana
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -139,7 +139,7 @@ export default function MiceTab({
 
         <form
           onSubmit={handleAddEvent}
-          className="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800"
+          className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800"
         >
           <input
             type="text"
@@ -148,14 +148,14 @@ export default function MiceTab({
             onChange={(e) =>
               setEventForm({ ...eventForm, eventName: e.target.value })
             }
-            className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
           />
           <select
             value={eventForm.eventType}
             onChange={(e) =>
               setEventForm({ ...eventForm, eventType: e.target.value })
             }
-            className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
           >
             {EVENT_TYPES.map((t) => (
               <option key={t.value} value={t.value} className="text-slate-900">
@@ -169,7 +169,7 @@ export default function MiceTab({
             onChange={(e) =>
               setEventForm({ ...eventForm, eventDate: e.target.value })
             }
-            className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
           />
           <input
             type="text"
@@ -178,7 +178,7 @@ export default function MiceTab({
             onChange={(e) =>
               setEventForm({ ...eventForm, venueLocation: e.target.value })
             }
-            className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
           />
           <input
             type="number"
@@ -187,7 +187,7 @@ export default function MiceTab({
             onChange={(e) =>
               setEventForm({ ...eventForm, targetPax: e.target.value })
             }
-            className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
           />
           <input
             type="number"
@@ -196,7 +196,7 @@ export default function MiceTab({
             onChange={(e) =>
               setEventForm({ ...eventForm, ticketRevenue: e.target.value })
             }
-            className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
           />
           <input
             type="number"
@@ -205,9 +205,9 @@ export default function MiceTab({
             onChange={(e) =>
               setEventForm({ ...eventForm, sponsorRevenue: e.target.value })
             }
-            className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
           />
-          <div className="md:col-span-2 flex gap-2">
+          <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
             <input
               type="text"
               placeholder="Catatan operasional & target utama event..."
@@ -215,11 +215,11 @@ export default function MiceTab({
               onChange={(e) =>
                 setEventForm({ ...eventForm, notes: e.target.value })
               }
-              className="flex-1 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+              className="w-full flex-1 min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
             />
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold shadow-sm shrink-0"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold shadow-sm whitespace-nowrap shrink-0"
             >
               + Add Event M.I.C.E
             </button>
@@ -249,27 +249,31 @@ export default function MiceTab({
         return (
           <div
             key={ev.id}
-            className={`p-6 rounded-2xl border space-y-5 ${cardClasses}`}
+            className={`p-4 sm:p-6 rounded-2xl border space-y-4 sm:space-y-5 ${cardClasses}`}
           >
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 text-[11px] font-bold uppercase">
+            <div className="flex items-start justify-between gap-2 sm:gap-3 border-b border-slate-200 dark:border-slate-800 pb-3 sm:pb-4">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 text-[11px] font-bold uppercase shrink-0">
                     {ev.eventType}
                   </span>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-slate-500 break-words">
                     {ev.eventDate} • {ev.venueLocation} • {ev.targetPax} Pax
                   </span>
                 </div>
-                <h3 className="text-lg font-black mt-1">{ev.eventName}</h3>
+                <h3 className="text-base sm:text-lg font-black mt-1 break-words">
+                  {ev.eventName}
+                </h3>
                 {ev.notes && (
-                  <p className="text-xs text-slate-500 mt-0.5">{ev.notes}</p>
+                  <p className="text-xs text-slate-500 mt-0.5 break-words">
+                    {ev.notes}
+                  </p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={() => handleDeleteEvent(ev.id)}
-                className="text-rose-500"
+                className="text-rose-500 p-1 shrink-0"
                 title="Hapus Event"
               >
                 <Trash2 className="w-4 h-4" />
@@ -277,39 +281,41 @@ export default function MiceTab({
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-              <div className="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+              <div className="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 min-w-0">
                 <div className="text-[10px] text-emerald-700 dark:text-emerald-300 font-semibold">
                   Total Pendapatan
                 </div>
-                <div className="font-black text-emerald-600">
+                <div className="font-black text-emerald-600 break-words">
                   {formatMoney(totalRevenue)}
                 </div>
               </div>
-              <div className="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+              <div className="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 min-w-0">
                 <div className="text-[10px] text-rose-700 dark:text-rose-300 font-semibold">
                   Total Anggaran (RAB)
                 </div>
-                <div className="font-black text-rose-600">
+                <div className="font-black text-rose-600 break-words">
                   {formatMoney(totalBudget)}
                 </div>
               </div>
-              <div className="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
+              <div className="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 min-w-0">
                 <div className="text-[10px] text-indigo-700 dark:text-indigo-300 font-semibold">
                   Net Profit / Loss
                 </div>
                 <div
-                  className={`font-black ${
+                  className={`font-black break-words ${
                     netProfit >= 0 ? "text-indigo-600" : "text-rose-600"
                   }`}
                 >
                   {formatMoney(netProfit)}
                 </div>
               </div>
-              <div className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 min-w-0">
                 <div className="text-[10px] text-slate-500 font-semibold">
                   Biaya / Pax
                 </div>
-                <div className="font-black">{formatMoney(costPerPax)}</div>
+                <div className="font-black break-words">
+                  {formatMoney(costPerPax)}
+                </div>
               </div>
             </div>
 
@@ -322,7 +328,7 @@ export default function MiceTab({
                 onChange={(e) =>
                   setRabField(ev.id, { category: e.target.value })
                 }
-                className="p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
+                className="w-full min-w-0 p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
               >
                 {RAB_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat} className="text-slate-900">
@@ -335,7 +341,7 @@ export default function MiceTab({
                 placeholder="Uraian kebutuhan RAB..."
                 value={rabForm.item}
                 onChange={(e) => setRabField(ev.id, { item: e.target.value })}
-                className="sm:col-span-2 p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                className="w-full min-w-0 sm:col-span-2 p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
               />
               <input
                 type="number"
@@ -343,7 +349,7 @@ export default function MiceTab({
                 placeholder="Qty"
                 value={rabForm.qty}
                 onChange={(e) => setRabField(ev.id, { qty: e.target.value })}
-                className="p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                className="w-full min-w-0 p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
               />
               <input
                 type="number"
@@ -351,9 +357,9 @@ export default function MiceTab({
                 placeholder="Hari/Freq"
                 value={rabForm.freq}
                 onChange={(e) => setRabField(ev.id, { freq: e.target.value })}
-                className="p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                className="w-full min-w-0 p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
               />
-              <div className="flex gap-1.5">
+              <div className="flex gap-1.5 min-w-0">
                 <input
                   type="number"
                   placeholder="Harga Satuan"
@@ -361,11 +367,11 @@ export default function MiceTab({
                   onChange={(e) =>
                     setRabField(ev.id, { unitCost: e.target.value })
                   }
-                  className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                  className="w-full flex-1 min-w-0 p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
                 />
                 <button
                   type="submit"
-                  className="px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0"
+                  className="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0"
                 >
                   +
                 </button>
@@ -375,7 +381,7 @@ export default function MiceTab({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 whitespace-nowrap">
                     <th className="py-2 pr-3 font-semibold">Kategori</th>
                     <th className="py-2 pr-3 font-semibold">Uraian</th>
                     <th className="py-2 pr-3 font-semibold text-right">Qty</th>
@@ -400,19 +406,23 @@ export default function MiceTab({
                         key={row.id}
                         className="border-b border-slate-100 dark:border-slate-800/60"
                       >
-                        <td className="py-2 pr-3 font-semibold">
+                        <td className="py-2 pr-3 font-semibold whitespace-nowrap">
                           {row.category}
                         </td>
-                        <td className="py-2 pr-3">{row.item}</td>
-                        <td className="py-2 pr-3 text-right">{row.qty}</td>
-                        <td className="py-2 pr-3 text-right">{row.freq}</td>
-                        <td className="py-2 pr-3 text-right">
+                        <td className="py-2 pr-3 min-w-[140px]">{row.item}</td>
+                        <td className="py-2 pr-3 text-right whitespace-nowrap">
+                          {row.qty}
+                        </td>
+                        <td className="py-2 pr-3 text-right whitespace-nowrap">
+                          {row.freq}
+                        </td>
+                        <td className="py-2 pr-3 text-right whitespace-nowrap">
                           {formatMoney(row.unitCost)}
                         </td>
-                        <td className="py-2 pr-3 text-right font-bold">
+                        <td className="py-2 pr-3 text-right font-bold whitespace-nowrap">
                           {formatMoney(subtotal)}
                         </td>
-                        <td className="py-2 text-right">
+                        <td className="py-2 text-right whitespace-nowrap">
                           <button
                             type="button"
                             onClick={() => handleDeleteRabItem(ev.id, row.id)}

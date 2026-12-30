@@ -37,12 +37,12 @@ export default function PhysicalTab({ profile, updateProfile, notify, cardClasse
   };
 
   return (
-    <div className={`p-6 rounded-2xl border space-y-5 ${cardClasses}`}>
+    <div className={`p-4 sm:p-6 rounded-2xl border space-y-5 ${cardClasses}`}>
       <div>
-        <h2 className="text-lg font-bold">
+        <h2 className="text-base sm:text-lg font-bold">
           C. Identitas & Kebiasaan Fisik (Monitor Olahraga & Rutinitas Harian)
         </h2>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-500 mt-0.5">
           Pola olahraga terintegrasi langsung dengan monitor tidur, jam bangun,
           kebersihan kamar, dan asupan nutrisi harian.
         </p>
@@ -50,77 +50,77 @@ export default function PhysicalTab({ profile, updateProfile, notify, cardClasse
 
       <form
         onSubmit={handleSubmit}
-        className="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800"
+        className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800"
       >
-        <div>
+        <div className="min-w-0">
           <label className="block text-xs font-semibold mb-1">Tanggal</label>
           <input
             type="date"
             value={form.date}
             onChange={(e) => setForm({ ...form, date: e.target.value })}
-            className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
           />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="block text-xs font-semibold mb-1">Pola & Jenis Olahraga</label>
           <input
             type="text"
             placeholder="Contoh: Strength Training / Lari 5K / Renang..."
             value={form.exercisePattern}
             onChange={(e) => setForm({ ...form, exercisePattern: e.target.value })}
-            className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
           />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="block text-xs font-semibold mb-1">Realisasi / Capaian Olahraga</label>
           <input
             type="text"
             placeholder="Contoh: 45 Menit / Tercapai 100%"
             value={form.exerciseAchievement}
             onChange={(e) => setForm({ ...form, exerciseAchievement: e.target.value })}
-            className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
           />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="block text-xs font-semibold mb-1">Jam Tidur</label>
           <input
             type="time"
             value={form.bedTime}
             onChange={(e) => setForm({ ...form, bedTime: e.target.value })}
-            className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
           />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="block text-xs font-semibold mb-1">Jam Bangun</label>
           <input
             type="time"
             value={form.wakeTime}
             onChange={(e) => setForm({ ...form, wakeTime: e.target.value })}
-            className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
           />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="block text-xs font-semibold mb-1">Kondisi Kamar</label>
           <select
             value={form.roomCondition}
             onChange={(e) => setForm({ ...form, roomCondition: e.target.value })}
-            className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
+            className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
           >
             <option value="Clean" className="text-slate-900">Clean (Rapi & Bersih)</option>
             <option value="Dirty" className="text-slate-900">Dirty (Perlu Dirapikan)</option>
           </select>
         </div>
-        <div className="md:col-span-3 flex gap-2">
+        <div className="md:col-span-3 flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
           <input
             type="text"
             placeholder="Catatan asupan nutrisi, air putih & suplemen hari ini..."
             value={form.intake}
             onChange={(e) => setForm({ ...form, intake: e.target.value })}
-            className="flex-1 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            className="w-full flex-1 min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
           />
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold whitespace-nowrap shrink-0"
           >
             + Add Monitor Harian
           </button>
@@ -131,9 +131,9 @@ export default function PhysicalTab({ profile, updateProfile, notify, cardClasse
         {(physical.dailyHabits || []).map((hab) => (
           <div
             key={hab.id}
-            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs"
+            className="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs"
           >
-            <div className="flex justify-between items-center font-bold">
+            <div className="flex flex-wrap justify-between items-center gap-2 font-bold">
               <span>{hab.date}</span>
               <div className="flex items-center gap-2">
                 <span className={hab.roomCondition === "Clean" ? "text-emerald-600" : "text-amber-600"}>
@@ -142,7 +142,7 @@ export default function PhysicalTab({ profile, updateProfile, notify, cardClasse
                 <button
                   type="button"
                   onClick={() => handleDelete(hab.id)}
-                  className="text-rose-500 hover:text-rose-600"
+                  className="text-rose-500 hover:text-rose-600 shrink-0"
                   title="Hapus"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

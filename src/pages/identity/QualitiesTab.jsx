@@ -54,22 +54,22 @@ export default function QualitiesTab({
   };
 
   return (
-    <div className={`p-6 rounded-2xl border space-y-5 ${cardClasses}`}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className={`p-4 sm:p-6 rounded-2xl border space-y-5 ${cardClasses}`}>
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold">
+          <h2 className="text-base sm:text-lg font-bold">
             A. Karakter & 25+ Kualitas ({activeMonthObj.name} {selectedYear})
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 mt-0.5">
             Pilih bulan (Januari–Desember) dan tandai konsistensi harian Anda.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full lg:w-auto">
           <select
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(Number(e.target.value))}
-            className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-bold"
+            className="w-full sm:w-auto min-w-0 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-bold"
           >
             {MONTHS_ID.map((m) => (
               <option key={m.index} value={m.index} className="text-slate-900">
@@ -83,24 +83,24 @@ export default function QualitiesTab({
               persistData();
               notify(`Progres bulan ${activeMonthObj.name} berhasil disimpan!`);
             }}
-            className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-sm"
+            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-sm whitespace-nowrap shrink-0"
           >
             Simpan Bulan
           </button>
         </div>
       </div>
 
-      <form onSubmit={handleAddQuality} className="flex gap-2">
+      <form onSubmit={handleAddQuality} className="flex flex-col sm:flex-row gap-2">
         <input
           type="text"
           placeholder="Tambah kualitas karakter baru..."
           value={newQuality}
           onChange={(e) => setNewQuality(e.target.value)}
-          className="flex-1 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+          className="w-full flex-1 min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
         />
         <button
           type="submit"
-          className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold"
+          className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold whitespace-nowrap shrink-0"
         >
           + Add Kualitas
         </button>
@@ -110,7 +110,7 @@ export default function QualitiesTab({
         <table className="w-full text-left border-collapse text-xs">
           <thead>
             <tr className="border-b border-slate-200 dark:border-slate-800">
-              <th className="py-2 pr-3 font-bold min-w-[180px]">
+              <th className="py-2 pr-3 font-bold min-w-[160px] sm:min-w-[180px]">
                 Kualitas / Karakter
               </th>
               {days.map((d) => (
@@ -128,16 +128,18 @@ export default function QualitiesTab({
                   key={q.id}
                   className="border-b border-slate-100 dark:border-slate-800/60"
                 >
-                  <td className="py-2 pr-3 font-medium flex items-center justify-between gap-2">
-                    <span>{q.name}</span>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteQuality(q.id)}
-                      className="text-slate-400 hover:text-rose-500"
-                      title="Hapus kualitas"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                  <td className="py-2 pr-3 font-medium">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="min-w-0">{q.name}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteQuality(q.id)}
+                        className="text-slate-400 hover:text-rose-500 shrink-0"
+                        title="Hapus kualitas"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </td>
                   {days.map((d) => {
                     const checked = monthLogs.includes(d);

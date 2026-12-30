@@ -56,45 +56,45 @@ export default function GenerosityTab({ profile, updateProfile, notify, cardClas
   };
 
   return (
-    <div className={`p-6 rounded-2xl border space-y-5 ${cardClasses}`}>
+    <div className={`p-4 sm:p-6 rounded-2xl border space-y-5 ${cardClasses}`}>
       <div>
-        <h2 className="text-lg font-bold">
+        <h2 className="text-base sm:text-lg font-bold">
           {editingId ? "Edit Catatan Kedermawanan & Dampak" : "F. Kedermawanan & Dampak Sosial"}
         </h2>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-500 mt-0.5">
           Catat kontribusi nyata dalam bentuk dana (Fund) maupun barang/jasa (Inkind) beserta jumlah penerima manfaat.
         </p>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800"
+        className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800"
       >
         <input
           type="text"
           placeholder="Tanggal & Bulan (misal: 18 November 2026)"
           value={form.dateMonth}
           onChange={(e) => setForm({ ...form, dateMonth: e.target.value })}
-          className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+          className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
         />
         <input
           type="text"
           placeholder="Kegiatan / Event yang dijalankan..."
           value={form.eventName}
           onChange={(e) => setForm({ ...form, eventName: e.target.value })}
-          className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
+          className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
         />
         <input
           type="number"
           placeholder="Jumlah penerima manfaat..."
           value={form.beneficiaries}
           onChange={(e) => setForm({ ...form, beneficiaries: e.target.value })}
-          className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+          className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
         />
         <select
           value={form.contributionType}
           onChange={(e) => setForm({ ...form, contributionType: e.target.value })}
-          className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
+          className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
         >
           <option value="Fund" className="text-slate-900">Jenis: Fund (Dana)</option>
           <option value="Inkind" className="text-slate-900">Jenis: Inkind (Barang / Jasa / Waktu)</option>
@@ -104,32 +104,32 @@ export default function GenerosityTab({ profile, updateProfile, notify, cardClas
           placeholder="Jumlah / Nilai (misal: Rp 5.000.000 atau 50 Paket)..."
           value={form.contributionAmount}
           onChange={(e) => setForm({ ...form, contributionAmount: e.target.value })}
-          className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+          className="w-full min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
         />
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
           <input
             type="text"
             placeholder="Deskripsi & Catatan..."
             value={form.descriptionNotes}
             onChange={(e) => setForm({ ...form, descriptionNotes: e.target.value })}
-            className="flex-1 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+            className="w-full flex-1 min-w-0 p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
           />
           <button
             type="submit"
-            className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold"
+            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold whitespace-nowrap shrink-0"
           >
             {editingId ? "Simpan" : "+ Add"}
           </button>
         </div>
       </form>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
         {logs.map((item) => (
           <div
             key={item.id}
-            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs"
+            className="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs"
           >
-            <div className="flex justify-between items-center font-bold text-indigo-600 dark:text-indigo-400">
+            <div className="flex flex-wrap justify-between items-center gap-2 font-bold text-indigo-600 dark:text-indigo-400">
               <span>{item.dateMonth}</span>
               <div className="flex items-center gap-2">
                 <span>
