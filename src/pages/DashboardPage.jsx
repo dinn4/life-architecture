@@ -279,7 +279,7 @@ export default function DashboardPage({
   return (
     <div className="space-y-6">
       {/* Hero Section */}
-      <section className="la-hero p-7 rounded-3xl text-white relative overflow-hidden">
+      <section className="la-hero bg-indigo-600 p-5 sm:p-7 rounded-3xl text-white relative overflow-hidden">
         <div className="relative z-10 flex flex-wrap items-end justify-between gap-5">
           <div className="max-w-2xl">
             <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-200">
