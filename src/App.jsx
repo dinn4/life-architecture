@@ -6,7 +6,7 @@ import {
   THEME_KEY,
   loadLocalData,
   saveLocalData,
-  saveCloudData,
+  saveCloudChanges,
   subscribeCloudData,
   applyCustomLabels,
 } from "./utils/storage";
@@ -72,12 +72,19 @@ export default function App() {
   };
 
   const persistData = (nextData) => {
+    const prevData = data;
     setData(nextData);
+
     const ok = saveLocalData(nextData);
     if (!ok) {
       notify("Peringatan: Kapasitas penyimpanan browser penuh. Gunakan fitur Backup JSON.");
     }
-    saveCloudData(nextData);
+
+    saveCloudChanges(prevData, nextData, DEFAULT_DATA).then((res) => {
+      if (!res.ok) {
+        notify("Gagal simpan ke Cloud: cek koneksi atau ukuran gambar/data.");
+      }
+    });
   };
 
   const t = applyCustomLabels(TRANSLATIONS[lang] || TRANSLATIONS.id, data.customLabels?.[lang]);
