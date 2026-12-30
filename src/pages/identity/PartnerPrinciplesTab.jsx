@@ -54,6 +54,7 @@ export default function PartnerPrinciplesTab({
 
   return (
     <div className="space-y-4 sm:space-y-6">
+      {/* I. Pasangan & Prinsip Kemitraan */}
       <div className={`p-4 sm:p-6 rounded-2xl border space-y-4 ${cardClasses}`}>
         <h2 className="text-base sm:text-lg font-bold">
           I. Pasangan & Prinsip Kemitraan
